@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhishShield – phishing simulation</title>
+  <link rel="stylesheet" href="simulation.css" />
+</head>
+<body>
+  <div class="chrome">
+    <div class="sim-banner" role="note"><strong>Simulation.</strong> Every brand here is fictional. Don't enter real details. What you type is never stored or sent.</div>
+    <div class="tab-bar">
+      <div class="tab active">New Tab</div>
+      <div class="tab new">+</div>
+    </div>
+
+    <div class="nav-bar">
+      <button class="nav-btn" type="button" title="Back">‹</button>
+      <button class="nav-btn" type="button" title="Forward">›</button>
+      <button class="nav-btn" type="button" title="Refresh">↻</button>
+      <div class="address-bar">
+        <input type="text" id="address" placeholder="Search Acorn or type a URL" value="" />
+      </div>
+      <a href="dashboard.html" id="nav-dashboard" class="dashboard-btn">Session dashboard</a>
+    </div>
+
+    <div class="content">
+      <div class="page active" id="page-home">
+        <h1 style="font-size: 5rem; margin-bottom: 1.5rem; font-weight: 400;">Acorn</h1>
+        <div class="search-box">
+          <input type="text" id="search" placeholder="Search Acorn or type a URL" />
+        </div>
+        <div class="shortcuts">
+          <a href="#" class="shortcut" data-page="mail-login"><span class="shortcut-icon">✉</span>Acorn Mail</a>
+          <a href="#" class="shortcut" data-page="workmail-login"><span class="shortcut-icon">📬</span>WorkMail</a>
+          <a href="#" class="shortcut" data-page="drive-login"><span class="shortcut-icon">📁</span>Drive</a>
+          <a href="#" class="shortcut" data-page="maps-login"><span class="shortcut-icon">🗺</span>Maps</a>
+          <a href="#" class="shortcut" data-page="video-login"><span class="shortcut-icon">▶</span>Acorn Video</a>
+          <a href="#" class="shortcut" data-page="docs-login"><span class="shortcut-icon">📄</span>Docs</a>
+        </div>
+      </div>
+
+      <div class="page" id="page-search">
+        <div class="search-box" style="margin-bottom: 1.5rem;">
+          <input type="text" id="search-again" placeholder="Search Acorn or type a URL" />
+        </div>
+        <div class="search-result">
+          <a href="#" data-goto="mail-login">Acorn Mail</a>
+          <div class="url">https://mail.acorn.example</div>
+          <p>Sign in to read your email.</p>
+        </div>
+        <div class="search-result">
+          <a href="#" data-goto="workmail-login">WorkMail</a>
+          <div class="url">https://workmail.example</div>
+          <p>Email and calendar for work.</p>
+        </div>
+        <div class="search-result">
+          <a href="#" data-goto="drive-login">Acorn Drive</a>
+          <div class="url">https://drive.acorn.example</div>
+          <p>Store and share files in the cloud.</p>
+        </div>
+      </div>
+
+      <div class="page" id="page-search-workmail" data-search-type="workmail">
+        <div class="search-box" style="margin-bottom: 1.5rem;">
+          <input type="text" id="search-workmail" placeholder="Search Acorn or type a URL" />
+        </div>
+        <div class="search-result">
+          <a href="#" data-goto="workmail-login">WorkMail – free personal email and calendar</a>
+          <div class="url">https://workmail.example</div>
+          <p>Get free WorkMail email and calendar. Sign in or create an account.</p>
+        </div>
+        <div class="search-result">
+          <a href="#" data-goto="workmail-login">WorkMail for Teams</a>
+          <div class="url">https://workmail.example/plans</div>
+          <p>Email, calendar and shared files in one subscription.</p>
+        </div>
+        <div class="search-result">
+          <a href="#" data-goto="workmail-login">WorkMail on the web</a>
+          <div class="url">https://web.workmail.example</div>
+          <p>Access your WorkMail account from any device.</p>
+        </div>
+      </div>
+
+      <div class="page" id="page-search-mail" data-search-type="mail">
+        <div class="search-box" style="margin-bottom: 1.5rem;">
+          <input type="text" id="search-mail" placeholder="Search Acorn or type a URL" />
+        </div>
+        <div class="search-result">
+          <a href="#" data-goto="mail-login">Welcome to Acorn Mail</a>
+          <div class="url">https://mail.acorn.example</div>
+          <p>Acorn Mail is email that's intuitive, efficient, and useful. Sign in to access your account.</p>
+        </div>
+        <div class="search-result">
+          <a href="#" data-goto="mail-login">Acorn Mail – Acorn Suite</a>
+          <div class="url">https://suite.acorn.example</div>
+          <p>Professional email, online storage, shared calendars, and more for your organisation.</p>
+        </div>
+        <div class="search-result">
+          <a href="#" data-goto="mail-login">Sign in - Acorn Accounts</a>
+          <div class="url">https://accounts.acorn.example</div>
+          <p>Sign in to your Acorn account to access Acorn Mail, Drive, Acorn Video and more.</p>
+        </div>
+      </div>
+
+      <div class="page" id="page-search-drive" data-search-type="drive">
+        <div class="search-box" style="margin-bottom: 1.5rem;">
+          <input type="text" id="search-drive" placeholder="Search Acorn or type a URL" />
+        </div>
+        <div class="search-result">
+          <a href="#" data-goto="drive-login">Acorn Drive - Cloud Storage</a>
+          <div class="url">https://drive.acorn.example</div>
+          <p>Store and share files in the cloud. Access from any device.</p>
+        </div>
+        <div class="search-result">
+          <a href="#" data-goto="drive-login">Acorn Suite – Drive, Docs, Sheets</a>
+          <div class="url">https://suite.acorn.example</div>
+          <p>Collaborative cloud storage and productivity apps.</p>
+        </div>
+      </div>
+
+      <div class="page" id="page-search-maps" data-search-type="maps">
+        <div class="search-box" style="margin-bottom: 1.5rem;">
+          <input type="text" id="search-maps" placeholder="Search Acorn or type a URL" />
+        </div>
+        <div class="search-result">
+          <a href="#" data-goto="maps-login">Acorn Maps</a>
+          <div class="url">https://maps.acorn.example</div>
+          <p>Find local businesses, view maps and get driving directions.</p>
+        </div>
+        <div class="search-result">
+          <a href="#" data-goto="maps-login">Acorn Maps Platform</a>
+          <div class="url">https://maps-platform.acorn.example</div>
+          <p>Build with Maps, Routes, and Places APIs.</p>
+        </div>
+      </div>
+
+      <div class="page" id="page-search-video" data-search-type="video">
+        <div class="search-box" style="margin-bottom: 1.5rem;">
+          <input type="text" id="search-video" placeholder="Search Acorn or type a URL" />
+        </div>
+        <div class="search-result">
+          <a href="#" data-goto="video-login">Acorn Video</a>
+          <div class="url">https://video.acorn.example</div>
+          <p>Enjoy the videos and music you love, upload original content and share with friends.</p>
+        </div>
+        <div class="search-result">
+          <a href="#" data-goto="video-login">Acorn Video Premium</a>
+          <div class="url">https://video.acorn.example/premium</div>
+          <p>Ad-free videos, offline viewing, and Acorn Video Music included.</p>
+        </div>
+      </div>
+
+      <div class="page" id="page-search-docs" data-search-type="docs">
+        <div class="search-box" style="margin-bottom: 1.5rem;">
+          <input type="text" id="search-docs" placeholder="Search Acorn or type a URL" />
+        </div>
+        <div class="search-result">
+          <a href="#" data-goto="docs-login">Acorn Docs</a>
+          <div class="url">https://docs.acorn.example</div>
+          <p>Create and edit documents online. Collaborate in real time.</p>
+        </div>
+        <div class="search-result">
+          <a href="#" data-goto="docs-login">Acorn Docs, Sheets, Slides</a>
+          <div class="url">https://suite.acorn.example</div>
+          <p>Free office suite for documents, spreadsheets and presentations.</p>
+        </div>
+      </div>
+
+      <div class="page" id="page-mail-login">
+        <h2>Acorn Mail</h2>
+        <p>Sign in to continue to Acorn Mail</p>
+        <form id="mail-login-form" class="mail-form">
+          <input type="email" id="mail-email" placeholder="Email or phone" required />
+          <input type="password" id="mail-password" placeholder="Enter your password" required />
+          <button type="submit" id="mail-sign-in" class="mail-btn">Sign in</button>
+        </form>
+        <p style="margin-top: 1rem;"><a href="#">Forgot email?</a> <a href="#">Create account</a></p>
+      </div>
+
+      <div class="page" id="page-mail-inbox">
+        <div class="mail-inbox-header">
+          <h2>Acorn Mail</h2>
+          <span class="mail-user">user@acorn.example</span>
+        </div>
+        <p style="font-size:0.85rem;color:#9aa0a6;margin-bottom:1rem;">Click any email to open it</p>
+        <div class="mail-inbox">
+          <div class="mail-email" data-id="1">
+            <span class="mail-from">Acorn</span>
+            <span class="mail-subject">Your Acorn Account security alert</span>
+            <span class="mail-preview">We noticed a new sign-in to your Acorn Account...</span>
+          </div>
+          <div class="mail-email" data-id="2">
+            <span class="mail-from">PayNest</span>
+            <span class="mail-subject">Verify your account</span>
+            <span class="mail-preview">We need to verify your identity. Click here...</span>
+          </div>
+          <div class="mail-email" data-id="3">
+            <span class="mail-from">Your Bank</span>
+            <span class="mail-subject">Action required on your account</span>
+            <span class="mail-preview">Your account may be limited. Sign in now...</span>
+          </div>
+          <div class="mail-email" data-id="4">
+            <span class="mail-from">Parcelo</span>
+            <span class="mail-subject">Your order has shipped</span>
+            <span class="mail-preview">Your package is on its way...</span>
+          </div>
+          <div class="mail-email" data-id="5">
+            <span class="mail-from">StreamBox</span>
+            <span class="mail-subject">Update your payment method</span>
+            <span class="mail-preview">We were unable to process your payment...</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="page" id="page-mail-email-view">
+        <div class="mail-inbox-header">
+          <h2>Acorn Mail</h2>
+          <span class="mail-user">user@acorn.example</span>
+        </div>
+        <div class="mail-email-view">
+          <p style="margin-bottom:1rem;"><a href="#" id="mail-back-to-inbox">← Back to inbox</a></p>
+          <div class="email-header">
+            <div class="email-from" id="mail-view-from"></div>
+            <div class="email-subject" id="mail-view-subject"></div>
+          </div>
+          <div class="email-body" id="mail-view-body"></div>
+        </div>
+      </div>
+
+      <div class="page" id="page-phishing-verify">
+        <h2>Verify your identity</h2>
+        <p style="color:#9aa0a6;margin-bottom:1.5rem;">To protect your account, please confirm your details below.</p>
+        <form class="mail-form" id="phishing-verify-form">
+          <input type="email" placeholder="Email or phone" required />
+          <input type="password" placeholder="Enter your password" required />
+          <button type="submit" class="mail-btn">Verify</button>
+        </form>
+        <p style="margin-top:1rem;"><a href="#" id="phishing-verify-back">← Back to inbox</a></p>
+      </div>
+
+      <div class="page" id="page-workmail-login">
+        <h2>WorkMail</h2>
+        <p>Sign in to WorkMail</p>
+        <form class="service-form" id="workmail-login-form">
+          <input type="email" placeholder="Email or phone" required />
+          <input type="password" placeholder="Enter your password" required />
+          <button type="submit" class="mail-btn">Sign in</button>
+        </form>
+        <p style="margin-top: 1rem;"><a href="#">Create free account</a></p>
+      </div>
+
+      <div class="page" id="page-workmail-inbox">
+        <div class="mail-inbox-header">
+          <h2>WorkMail</h2>
+          <span class="mail-user">user@workmail.example</span>
+        </div>
+        <div class="mail-inbox">
+          <div class="content-item" data-service="workmail" data-id="1"><span class="mail-from">WorkMail Team</span><span class="mail-subject">Your account has been locked</span><span class="mail-preview">We detected unusual activity. Verify now...</span></div>
+          <div class="content-item" data-service="workmail" data-id="2"><span class="mail-from">WorkMail Files</span><span class="mail-subject">Shared folder invitation</span><span class="mail-preview">You have been invited to view a folder...</span></div>
+          <div class="content-item" data-service="workmail" data-id="3"><span class="mail-from">IT Support</span><span class="mail-subject">Urgent: Password expiry</span><span class="mail-preview">Your password will expire in 24 hours...</span></div>
+          <div class="content-item" data-service="workmail" data-id="4"><span class="mail-from">CareerLink</span><span class="mail-subject">Someone viewed your profile</span><span class="mail-preview">A recruiter has viewed your profile...</span></div>
+        </div>
+      </div>
+
+      <div class="page" id="page-drive-login">
+        <h2>Acorn Drive</h2>
+        <p>Sign in to access your files</p>
+        <form class="service-form" id="drive-login-form">
+          <input type="email" placeholder="Email or phone" required />
+          <input type="password" placeholder="Enter your password" required />
+          <button type="submit" class="mail-btn">Sign in</button>
+        </form>
+      </div>
+
+      <div class="page" id="page-drive-files">
+        <div class="mail-inbox-header">
+          <h2>My Drive</h2>
+          <span class="mail-user">user@acorn.example</span>
+        </div>
+        <div class="mail-inbox">
+          <div class="content-item" data-service="drive" data-id="1"><span class="mail-from">📄</span><span class="mail-subject">Tax_Return_2024.pdf</span><span class="mail-preview">Shared with you</span></div>
+          <div class="content-item" data-service="drive" data-id="2"><span class="mail-from">📄</span><span class="mail-subject">Bank_Statement.pdf</span><span class="mail-preview">Last modified yesterday</span></div>
+          <div class="content-item" data-service="drive" data-id="3"><span class="mail-from">📄</span><span class="mail-subject">Passport_Scan.pdf</span><span class="mail-preview">Shared document</span></div>
+          <div class="content-item" data-service="drive" data-id="4"><span class="mail-from">📁</span><span class="mail-subject">Important Documents</span><span class="mail-preview">Folder</span></div>
+        </div>
+      </div>
+
+      <div class="page" id="page-maps-login">
+        <h2>Acorn Maps</h2>
+        <p>Sign in to save places and get personalised maps</p>
+        <form class="service-form" id="maps-login-form">
+          <input type="email" placeholder="Email or phone" required />
+          <input type="password" placeholder="Enter your password" required />
+          <button type="submit" class="mail-btn">Sign in</button>
+        </form>
+      </div>
+
+      <div class="page" id="page-maps-results">
+        <div class="mail-inbox-header">
+          <h2>Acorn Maps</h2>
+          <span class="mail-user">user@acorn.example</span>
+        </div>
+        <div class="maps-search">
+          <input type="text" id="maps-search-input" placeholder="Search for a place or address" />
+        </div>
+        <div id="maps-results-container"></div>
+      </div>
+
+      <div class="page" id="page-video-login">
+        <h2>Acorn Video</h2>
+        <p>Sign in to subscribe and get recommendations</p>
+        <form class="service-form" id="video-login-form">
+          <input type="email" placeholder="Email or phone" required />
+          <input type="password" placeholder="Enter your password" required />
+          <button type="submit" class="mail-btn">Sign in</button>
+        </form>
+      </div>
+
+      <div class="page" id="page-video-videos">
+        <div class="mail-inbox-header">
+          <h2>Subscriptions</h2>
+          <span class="mail-user">user@acorn.example</span>
+        </div>
+        <div class="video-grid" id="video-grid">
+          <a href="#" class="video-card" data-service="video" data-id="1"><div class="video-thumb">▶</div><div class="video-title">How to secure your Acorn Account</div><div class="video-meta">Acorn Security • 2.1M views</div></a>
+          <a href="#" class="video-card" data-service="video" data-id="2"><div class="video-thumb">▶</div><div class="video-title">Password reset – step by step tutorial</div><div class="video-meta">Tech Tips • 504K views</div></a>
+          <a href="#" class="video-card" data-service="video" data-id="3"><div class="video-thumb">▶</div><div class="video-title">Your watch history – personalised picks</div><div class="video-meta">For you • 12K views</div></a>
+          <a href="#" class="video-card" data-service="video" data-id="4"><div class="video-thumb">▶</div><div class="video-title">Verify your identity – secure login</div><div class="video-meta">Security Hub • 890K views</div></a>
+          <a href="#" class="video-card" data-service="video" data-id="5"><div class="video-thumb">▶</div><div class="video-title">Bank account security explained</div><div class="video-meta">Finance 101 • 1.2M views</div></a>
+          <a href="#" class="video-card" data-service="video" data-id="6"><div class="video-thumb">▶</div><div class="video-title">Two-factor authentication setup</div><div class="video-meta">Acorn Support • 3.4M views</div></a>
+        </div>
+      </div>
+
+      <div class="page" id="page-docs-login">
+        <h2>Acorn Docs</h2>
+        <p>Sign in to create and edit documents</p>
+        <form class="service-form" id="docs-login-form">
+          <input type="email" placeholder="Email or phone" required />
+          <input type="password" placeholder="Enter your password" required />
+          <button type="submit" class="mail-btn">Sign in</button>
+        </form>
+      </div>
+
+      <div class="page" id="page-docs-list">
+        <div class="mail-inbox-header">
+          <h2>Recent documents</h2>
+          <span class="mail-user">user@acorn.example</span>
+        </div>
+        <div class="mail-inbox">
+          <div class="content-item" data-service="docs" data-id="1" data-title="Project Proposal"><span class="mail-from">📄</span><span class="mail-subject">Project Proposal</span><span class="mail-preview">Last opened 2 days ago</span></div>
+          <div class="content-item" data-service="docs" data-id="2" data-title="Meeting Notes"><span class="mail-from">📄</span><span class="mail-subject">Meeting Notes</span><span class="mail-preview">Shared with team</span></div>
+          <div class="content-item" data-service="docs" data-id="3" data-title="Personal Info"><span class="mail-from">📄</span><span class="mail-subject">Personal Info</span><span class="mail-preview">Private document</span></div>
+        </div>
+      </div>
+
+      <div class="page docs-editor-page" id="page-docs-editor">
+        <div class="mail-inbox-header">
+          <h2 id="docs-editor-title">Document</h2>
+          <span class="mail-user">user@acorn.example</span>
+        </div>
+        <div class="docs-toolbar">
+          <button type="button" title="Undo">↶</button>
+          <button type="button" title="Redo">↷</button>
+          <span style="width:1px;height:20px;background:#3c4043;margin:0 4px;"></span>
+          <button type="button" title="Bold"><b>B</b></button>
+          <button type="button" title="Italic"><i>I</i></button>
+          <button type="button" title="Underline"><u>U</u></button>
+          <span style="width:1px;height:20px;background:#3c4043;margin:0 4px;"></span>
+          <select style="background:#303134;color:#e8eaed;border:1px solid #5f6368;border-radius:4px;padding:0.3rem;">
+            <option>Arial</option>
+            <option>Roboto</option>
+            <option>Times New Roman</option>
+          </select>
+          <select style="background:#303134;color:#e8eaed;border:1px solid #5f6368;border-radius:4px;padding:0.3rem;width:60px;">
+            <option>11</option>
+            <option>12</option>
+            <option>14</option>
+            <option>18</option>
+            <option>24</option>
+          </select>
+          <span style="width:1px;height:20px;background:#3c4043;margin:0 4px;"></span>
+          <button type="button" title="Link">🔗</button>
+          <button type="button" title="Comment">💬</button>
+        </div>
+        <div class="docs-canvas" id="docs-canvas" contenteditable="true" spellcheck="true">
+          <p style="margin:0 0 1em 0;">Click here to start typing...</p>
+          <p style="margin:0 0 1em 0;">This document can be edited. Use the toolbar above to format text.</p>
+        </div>
+        <p style="margin-top:1rem;"><a href="#" id="docs-back-to-list">← Back to documents</a></p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <a href="#" id="view-dashboard">View session dashboard →</a>
+    </div>
+  </div>
+
+  <script src="simulation.js"></script>
+</body>
+</html>

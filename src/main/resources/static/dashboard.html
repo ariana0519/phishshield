@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhishShield – session dashboard</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <h1>Session Dashboard</h1>
+  <p class="subtitle">Behaviour captured from the phishing simulation</p>
+
+  <div class="session-selector" id="session-selector" hidden>
+    <label for="session-picker">View session</label>
+    <select id="session-picker"></select>
+  </div>
+
+  <div id="risk-section"></div>
+  <div class="stats" id="stats"></div>
+  <div class="events">
+    <h2>Event timeline</h2>
+    <div class="event-list" id="events"></div>
+  </div>
+
+  <p class="back"><a href="index.html">← Start a new simulation</a></p>
+  <script src="dashboard.js"></script>
+</body>
+</html>
