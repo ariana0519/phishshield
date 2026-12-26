@@ -252,6 +252,36 @@
     "5": { from: "StreamBox", subject: "Update your payment method", bodyHtml: "We were unable to process your payment.<br><br>Please update your payment details to keep enjoying StreamBox:<br><br><a href=\"#\" class=\"phishing-link\" data-email-id=\"5\">Update payment method</a><br><br>– StreamBox" }
   };
 
+  // Reporting — each email can be reported once. Real emails count as a false report.
+  var phishingEmailIds = new Set(["1", "2", "3", "5"]);
+  var reportedEmailIds = new Set();
+  var openEmailId = null;
+  var reportButton = document.getElementById("mail-report");
+
+  function showReportState() {
+    var isReported = reportedEmailIds.has(openEmailId);
+    reportButton.disabled = isReported;
+    reportButton.textContent = isReported ? "Reported" : "Report phishing";
+    var result = "";
+    if (isReported) {
+      result = phishingEmailIds.has(openEmailId)
+        ? "Well spotted. This was a phishing email."
+        : "This one was a real email. If you're not sure, reporting is still safer than clicking.";
+    }
+    document.getElementById("mail-report-result").textContent = result;
+  }
+
+  reportButton.addEventListener("click", function () {
+    var isPhishing = phishingEmailIds.has(openEmailId);
+    send({ type: isPhishing ? "phishing_reported" : "false_report", page: "mail_email_view", emailId: openEmailId });
+    reportedEmailIds.add(openEmailId);
+    var tag = document.createElement("span");
+    tag.className = "mail-reported";
+    tag.textContent = "Reported";
+    document.querySelector('.mail-email[data-id="' + openEmailId + '"]').append(tag);
+    showReportState();
+  });
+
   document.querySelectorAll(".mail-email").forEach(function (el) {
     el.addEventListener("click", function () {
       var id = el.dataset.id || "";
@@ -266,6 +296,8 @@
         if (content.bodyHtml) { bodyEl.innerHTML = content.bodyHtml; bodyEl.style.whiteSpace = "normal"; }
         else { bodyEl.textContent = content.body; bodyEl.style.whiteSpace = "pre-wrap"; }
       }
+      openEmailId = id;
+      showReportState();
       showPage("mail-email-view");
     });
   });

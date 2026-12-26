@@ -83,6 +83,7 @@
       [count("click"), "Clicks"],
       [count("keydown"), "Key presses"],
       [count("scroll_depth"), "Scroll updates"],
+      [count("phishing_reported"), "Phishing emails reported"],
     ];
     const first = events.find(function (e) { return e.eventType === "first_interaction"; });
     if (first) stats.push([parseEvent(first).timeSincePageLoadMs + "ms", "Time to first interaction"]);

@@ -22,6 +22,8 @@ public class BehaviourAnalysisService {
     static final int LINK_CLICK_POINTS = 35;
     static final int SUBMIT_DETAILS_POINTS = 45;
     static final int MAX_RUSHED_POINTS = 20;
+    /** Small enough that someone who clicked the link is still at least "Moderate risk". */
+    static final int REPORT_POINTS = 10;
 
     static final int MODERATE_THRESHOLD = 25;
     static final int HIGH_THRESHOLD = 50;
@@ -41,6 +43,8 @@ public class BehaviourAnalysisService {
         int keyPresses = 0;
         boolean clickedPhishingLink = false;
         boolean submittedDetails = false;
+        boolean reportedPhish = false;
+        boolean reportedRealEmail = false;
         Integer firstInteractionMs = null;
         Integer sessionMs = null;
 
@@ -51,6 +55,8 @@ public class BehaviourAnalysisService {
                 case "keydown" -> keyPresses++;
                 case "phishing_link_click" -> clickedPhishingLink = true;
                 case "phishing_verify_submit" -> submittedDetails = true;
+                case "phishing_reported" -> reportedPhish = true;
+                case "false_report" -> reportedRealEmail = true;
                 case "first_interaction" -> firstInteractionMs = readInt(event, "timeSincePageLoadMs");
                 case "session_end" -> sessionMs = readInt(event, "timeOnPageMs");
                 default -> { } // other events are shown on the timeline but not scored
@@ -69,6 +75,14 @@ public class BehaviourAnalysisService {
             factors.add("Clicked a phishing link in an email");
         }
         score += Math.min(MAX_RUSHED_POINTS, rushedPoints(clicks, keyPresses, firstInteractionMs, sessionMs, factors));
+
+        if (reportedPhish) {
+            score = Math.max(0, score - REPORT_POINTS);
+            factors.add("Reported a phishing email, which lowers the risk");
+        }
+        if (reportedRealEmail) {
+            factors.add("Reported a real email by mistake, which doesn't change the score");
+        }
 
         return new SessionAnalysis(score, classify(score), factors);
     }

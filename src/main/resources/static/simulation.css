@@ -264,3 +264,8 @@ body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Ro
 .mail-email-view .email-body a.phishing-link:hover { color: #aecbfa; }
 .mail-back-link { display: inline-block; margin-bottom: 1rem; color: #8ab4f8; cursor: pointer; }
 .mail-back-link:hover { text-decoration: underline; }
+.mail-report { margin-top: 2rem; padding: 0.6rem 1.1rem; background: transparent; color: #f28b82; border: 1px solid #f28b82; border-radius: 4px; font-size: 0.95rem; cursor: pointer; }
+.mail-report:hover:enabled { background: #f28b82; color: #202124; }
+.mail-report:disabled { color: #9aa0a6; border-color: #5f6368; cursor: default; }
+.mail-report-result { min-height: 1.5rem; color: #e8eaed; }
+.mail-reported { grid-column: 2; font-size: 0.85rem; color: #f28b82; }

@@ -68,6 +68,33 @@ class BehaviourAnalysisServiceTest {
     }
 
     @Test
+    void reportingAPhishLowersTheScore() {
+        SessionAnalysis result = service.analyze(List.of(
+                event("phishing_link_click", ""), event("phishing_verify_submit", ""), event("phishing_reported", "")));
+        assertEquals(70, result.riskScore());
+    }
+
+    @Test
+    void reportingNeverHidesAClickedLink() {
+        SessionAnalysis result = service.analyze(List.of(
+                event("phishing_link_click", ""), event("phishing_reported", ""), event("phishing_reported", "")));
+        assertEquals(25, result.riskScore());
+        assertEquals("Moderate risk", result.classification());
+    }
+
+    @Test
+    void theScoreNeverGoesBelowZero() {
+        assertEquals(0, service.analyze(List.of(event("phishing_reported", ""))).riskScore());
+    }
+
+    @Test
+    void reportingARealEmailDoesNotChangeTheScore() {
+        SessionAnalysis result = service.analyze(List.of(event("phishing_link_click", ""), event("false_report", "")));
+        assertEquals(35, result.riskScore());
+        assertEquals(2, result.factors().size());
+    }
+
+    @Test
     void malformedDataIsIgnored() {
         BehaviourEvent broken = event("session_end", "");
         broken.setPayloadJson("not json");

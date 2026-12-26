@@ -31,8 +31,11 @@ Run the tests with `./mvnw test`.
 | Submitted details on the phishing page | 45 |
 | Clicked a phishing link | 35 |
 | Rushed behaviour: fast first interaction, short session, high action rate | 10 each, 20 at most |
+| Reported a phishing email | 10 taken off |
 
 **0–24** low risk, **25–49** moderate risk, **50+** high risk.
+
+Reporting a phishing email lowers the score, but never enough to hide that someone clicked a link. Reporting a real email is shown as a false alarm and doesn't change the score.
 
 Rushed behaviour is capped below the moderate threshold, so being quick is never enough to be flagged. The scoring uses fixed rules, not machine learning, so every score can be explained.
 
