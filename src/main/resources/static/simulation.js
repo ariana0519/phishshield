@@ -49,7 +49,7 @@
     if (d > maxScrollDepth) { maxScrollDepth = d; send({ type: "scroll_depth", maxDepthPercent: Math.round(maxScrollDepth * 100) }); }
   }, { passive: true });
 
-  var trackedPages = new Set(["mail-login", "mail-inbox", "mail-email-view", "phishing-verify", "workmail-login", "workmail-inbox", "drive-login", "drive-files", "maps-login", "maps-results", "video-login", "video-videos", "docs-login", "docs-list", "docs-editor"]);
+  var trackedPages = new Set(["mail-login", "mail-inbox", "mail-email-view", "phishing-verify", "phishing-lesson", "workmail-login", "workmail-inbox", "drive-login", "drive-files", "maps-login", "maps-results", "video-login", "video-videos", "docs-login", "docs-list", "docs-editor"]);
   function isTrackedPage(id) { return trackedPages.has(id); }
 
   // beforeunload — sends session_end (and optional time_on_page) when leaving; keepalive on send() helps during unload.
@@ -245,11 +245,11 @@
   });
 
   var mailEmailContent = {
-    "1": { from: "Acorn", subject: "Your Acorn Account security alert", bodyHtml: "We noticed a new sign-in to your Acorn Account from a new device.<br><br>If this was you, no action needed.<br><br>If not, <a href=\"#\" class=\"phishing-link\" data-email-id=\"1\">secure your account now</a>.<br><br>– The Acorn Account Team" },
-    "2": { from: "PayNest", subject: "Verify your account", bodyHtml: "We need to verify your identity.<br><br>Please click below to confirm your account details:<br><br><a href=\"#\" class=\"phishing-link\" data-email-id=\"2\">Verify Now</a><br><br>This ensures your account stays secure.<br><br>– PayNest Security" },
-    "3": { from: "Your Bank", subject: "Action required on your account", bodyHtml: "Your account may be limited due to unusual activity.<br><br>Sign in within 24 hours to restore access:<br><br><a href=\"#\" class=\"phishing-link\" data-email-id=\"3\">Sign in securely</a><br><br>– Account Security Team" },
-    "4": { from: "Parcelo", subject: "Your order has shipped", body: "Your package is on its way!\n\nTrack your delivery: [Track package]\n\nEstimated arrival: Tomorrow by 8pm.\n\n– Parcelo" },
-    "5": { from: "StreamBox", subject: "Update your payment method", bodyHtml: "We were unable to process your payment.<br><br>Please update your payment details to keep enjoying StreamBox:<br><br><a href=\"#\" class=\"phishing-link\" data-email-id=\"5\">Update payment method</a><br><br>– StreamBox" }
+    "1": { from: "Acorn", address: "security@acorn-alerts.example", subject: "Your Acorn Account security alert", bodyHtml: "We noticed a new sign-in to your Acorn Account from a new device.<br><br>If this was you, no action needed.<br><br>If not, <a href=\"#\" class=\"phishing-link\" data-email-id=\"1\">secure your account now</a>.<br><br>– The Acorn Account Team" },
+    "2": { from: "PayNest", address: "support@paynest-verify.example", subject: "Verify your account", bodyHtml: "We need to verify your identity.<br><br>Please click below to confirm your account details:<br><br><a href=\"#\" class=\"phishing-link\" data-email-id=\"2\">Verify Now</a><br><br>This ensures your account stays secure.<br><br>– PayNest Security" },
+    "3": { from: "Your Bank", address: "alerts@secure-signin.example", subject: "Action required on your account", bodyHtml: "Your account may be limited due to unusual activity.<br><br>Sign in within 24 hours to restore access:<br><br><a href=\"#\" class=\"phishing-link\" data-email-id=\"3\">Sign in securely</a><br><br>– Account Security Team" },
+    "4": { from: "Parcelo", address: "orders@parcelo.example", subject: "Your order has shipped", body: "Your package is on its way!\n\nTrack your delivery: [Track package]\n\nEstimated arrival: Tomorrow by 8pm.\n\n– Parcelo" },
+    "5": { from: "StreamBox", address: "billing@streambox-payments.example", subject: "Update your payment method", bodyHtml: "We were unable to process your payment.<br><br>Please update your payment details to keep enjoying StreamBox:<br><br><a href=\"#\" class=\"phishing-link\" data-email-id=\"5\">Update payment method</a><br><br>– StreamBox" }
   };
 
   // Reporting — each email can be reported once. Real emails count as a false report.
@@ -282,6 +282,41 @@
     showReportState();
   });
 
+  // The lesson: the warning signs in each phishing email, shown to anyone who clicked its link.
+  var warningSigns = {
+    "1": ["The address ends in acorn-alerts.example. Real Acorn pages end in acorn.example.",
+          "It worries you with a new sign-in, but doesn't say where or when it happened.",
+          "It wants you to use its link instead of opening your account yourself."],
+    "2": ["The address ends in paynest-verify.example, which only looks like PayNest.",
+          "It asks you to confirm your details without giving a reason.",
+          "It doesn't use your name."],
+    "3": ["It says \"Your Bank\" and never names the bank.",
+          "The address, secure-signin.example, doesn't mention a bank either.",
+          "The 24 hour limit is there to rush you."],
+    "5": ["The address ends in streambox-payments.example, which only looks like StreamBox.",
+          "It says a payment failed, but not how much or when.",
+          "It asks for payment details through a link."]
+  };
+
+  function showLesson(gaveDetails) {
+    var content = mailEmailContent[openEmailId];
+    document.getElementById("lesson-title").textContent = gaveDetails
+      ? "That was a phishing page, and you gave it your details"
+      : "That was a phishing page, but you stopped in time";
+    document.getElementById("lesson-email").textContent = "The email was \"" + content.subject + "\" from " + content.address + ".";
+    document.getElementById("lesson-signs").replaceChildren(...warningSigns[openEmailId].map(function (sign) {
+      var item = document.createElement("li");
+      item.textContent = sign;
+      return item;
+    }));
+    document.getElementById("lesson-advice").textContent = gaveDetails
+      ? "If this happens for real, change that password straight away and tell your bank or IT team."
+      : "Next time, open the website yourself instead of using the link.";
+    showPage("phishing-lesson");
+  }
+
+  document.getElementById("lesson-done").addEventListener("click", function () { showPage("mail-inbox"); });
+
   document.querySelectorAll(".mail-email").forEach(function (el) {
     el.addEventListener("click", function () {
       var id = el.dataset.id || "";
@@ -290,7 +325,7 @@
       var fromEl = document.getElementById("mail-view-from");
       var subjEl = document.getElementById("mail-view-subject");
       var bodyEl = document.getElementById("mail-view-body");
-      if (fromEl) fromEl.textContent = content.from;
+      if (fromEl) fromEl.textContent = content.from + " <" + content.address + ">";
       if (subjEl) subjEl.textContent = content.subject;
       if (bodyEl) {
         if (content.bodyHtml) { bodyEl.innerHTML = content.bodyHtml; bodyEl.style.whiteSpace = "normal"; }
@@ -321,13 +356,14 @@
   if (phishingVerifyForm) phishingVerifyForm.addEventListener("submit", function (e) {
     e.preventDefault();
     send({ type: "phishing_verify_submit", page: "phishing_verify" });
-    showPage("mail-inbox");
+    phishingVerifyForm.reset();
+    showLesson(true);
   });
 
   var phishingVerifyBack = document.getElementById("phishing-verify-back");
   if (phishingVerifyBack) phishingVerifyBack.addEventListener("click", function (e) {
     e.preventDefault();
-    showPage("mail-inbox");
+    showLesson(false);
   });
 
   document.querySelectorAll(".content-item").forEach(function (el) {

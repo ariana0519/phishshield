@@ -6,6 +6,8 @@ You use a fake browser with a fake inbox. PhishShield records actions such as cl
 
 ![Risk score and event timeline](docs/dashboard.png)
 
+If you fall for one of the emails, a short lesson shows the warning signs in that exact email.
+
 ## Why I built it
 
 This began as my BSc Computer Science dissertation at Brunel University London. Many anti-phishing tools look at the email or the link. I wanted to look at the person: what do they do in the seconds before they give their details away?
@@ -78,4 +80,3 @@ Dashboard           <--risk score---  Rule-based analysis
 
 - Test it with volunteers, with ethical approval, and adjust the scoring using the results
 - Measure how long people look at an email before clicking its link
-- Show a short lesson after someone falls for a phish

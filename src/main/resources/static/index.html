@@ -172,7 +172,7 @@
         <p>Sign in to continue to Acorn Mail</p>
         <form id="mail-login-form" class="mail-form">
           <input type="email" id="mail-email" placeholder="Email or phone" required />
-          <input type="password" id="mail-password" placeholder="Enter your password" required />
+          <input type="text" class="fake-password" autocomplete="off" id="mail-password" placeholder="Enter your password" required />
           <button type="submit" id="mail-sign-in" class="mail-btn">Sign in</button>
         </form>
         <p style="margin-top: 1rem;"><a href="#">Forgot email?</a> <a href="#">Create account</a></p>
@@ -235,10 +235,19 @@
         <p style="color:#9aa0a6;margin-bottom:1.5rem;">To protect your account, please confirm your details below.</p>
         <form class="mail-form" id="phishing-verify-form">
           <input type="email" placeholder="Email or phone" required />
-          <input type="password" placeholder="Enter your password" required />
+          <input type="text" class="fake-password" autocomplete="off" placeholder="Enter your password" required />
           <button type="submit" class="mail-btn">Verify</button>
         </form>
         <p style="margin-top:1rem;"><a href="#" id="phishing-verify-back">← Back to inbox</a></p>
+      </div>
+
+      <div class="page" id="page-phishing-lesson">
+        <h2 id="lesson-title"></h2>
+        <p id="lesson-email"></p>
+        <h3>What gave it away</h3>
+        <ul class="lesson-signs" id="lesson-signs"></ul>
+        <p id="lesson-advice"></p>
+        <button type="button" class="mail-btn" id="lesson-done">Back to inbox</button>
       </div>
 
       <div class="page" id="page-workmail-login">
@@ -246,7 +255,7 @@
         <p>Sign in to WorkMail</p>
         <form class="service-form" id="workmail-login-form">
           <input type="email" placeholder="Email or phone" required />
-          <input type="password" placeholder="Enter your password" required />
+          <input type="text" class="fake-password" autocomplete="off" placeholder="Enter your password" required />
           <button type="submit" class="mail-btn">Sign in</button>
         </form>
         <p style="margin-top: 1rem;"><a href="#">Create free account</a></p>
@@ -270,7 +279,7 @@
         <p>Sign in to access your files</p>
         <form class="service-form" id="drive-login-form">
           <input type="email" placeholder="Email or phone" required />
-          <input type="password" placeholder="Enter your password" required />
+          <input type="text" class="fake-password" autocomplete="off" placeholder="Enter your password" required />
           <button type="submit" class="mail-btn">Sign in</button>
         </form>
       </div>
@@ -293,7 +302,7 @@
         <p>Sign in to save places and get personalised maps</p>
         <form class="service-form" id="maps-login-form">
           <input type="email" placeholder="Email or phone" required />
-          <input type="password" placeholder="Enter your password" required />
+          <input type="text" class="fake-password" autocomplete="off" placeholder="Enter your password" required />
           <button type="submit" class="mail-btn">Sign in</button>
         </form>
       </div>
@@ -314,7 +323,7 @@
         <p>Sign in to subscribe and get recommendations</p>
         <form class="service-form" id="video-login-form">
           <input type="email" placeholder="Email or phone" required />
-          <input type="password" placeholder="Enter your password" required />
+          <input type="text" class="fake-password" autocomplete="off" placeholder="Enter your password" required />
           <button type="submit" class="mail-btn">Sign in</button>
         </form>
       </div>
@@ -339,7 +348,7 @@
         <p>Sign in to create and edit documents</p>
         <form class="service-form" id="docs-login-form">
           <input type="email" placeholder="Email or phone" required />
-          <input type="password" placeholder="Enter your password" required />
+          <input type="text" class="fake-password" autocomplete="off" placeholder="Enter your password" required />
           <button type="submit" class="mail-btn">Sign in</button>
         </form>
       </div>
